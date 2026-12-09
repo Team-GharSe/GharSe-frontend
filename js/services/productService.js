@@ -47,3 +47,21 @@ export const getCategories = () => api.get("/categories");
 export const getEta = (id) => api.get(`${productPath(id)}/eta`);
 
 export const getReviews = (id) => api.get(`${productPath(id)}/reviews`);
+
+
+function toDetail(raw) {
+  const summary = toSummary(raw);
+  const photos = (raw.images ?? []).map((image) => assetUrl(image.imageUrl)).filter(Boolean);
+  return {
+    ...summary,
+    description: raw.description ?? "",
+    photos: photos.length ? photos : summary.imageUrl ? [summary.imageUrl] : [],
+    supportsSelfDelivery: raw.supportsSelfDelivery === true,
+    supportsPickup: raw.supportsPickup === true,
+    supportsPostal: raw.supportsPostal === true,
+    deliveryRadiusKm: raw.deliveryRadiusKm == null ? null : Number(raw.deliveryRadiusKm),
+    minutesPerUnit: raw.productionTimeMinutesPerUnit ?? null,
+  };
+}
+
+export const getProduct = async (id) => toDetail(await api.get(productPath(id)));

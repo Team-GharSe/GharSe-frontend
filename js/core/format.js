@@ -16,3 +16,14 @@ export function formatDay(isoDate) {
     ? ""
     : date.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 }
+
+
+/** "2026-12-11" or "2026-12-11T10:30:00" -> "11 Dec 2026" */
+export function formatDate(value) {
+  if (!value) return "";
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+  const date = dateOnly ? new Date(+dateOnly[1], +dateOnly[2] - 1, +dateOnly[3]) : new Date(value);
+  return Number.isNaN(date.getTime())
+    ? ""
+    : date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}

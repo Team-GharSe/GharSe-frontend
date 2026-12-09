@@ -1,105 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore Marketplace - GharSe</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="../../css/components.css">
-    <link rel="stylesheet" href="../../css/responsive.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore: GharSe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/chrome.css">
+  <link rel="stylesheet" href="../../css/pages/marketplace.css">
+  <script type="module" src="../../js/pages/marketplace.js"></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="../../index.html" class="brand">
-                <span class="brand-mark">G</span>
-                <span class="brand-name">GharSe</span>
-            </a>
-            <nav class="main-nav" aria-label="Main navigation"></nav>
-            <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+  <a class="skip" href="#results">Skip to results</a>
+  <header class="site-header"></header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <p class="hand">the wall</p>
+        <h1>Everything pinned <span class="hl">within reach.</span></h1>
+      </div>
+    </section>
+
+    <form class="menu" id="filters" role="search" aria-label="Filters" novalidate>
+      <div class="wrap menu__grid">
+        <label class="menu__search"><span class="sr-only">Search products</span>
+          <input class="menu__input" id="q" type="search" placeholder="Search by name" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Category"></div>
+        <div class="menu__row">
+          <button class="chip" type="button" id="nearBtn" aria-pressed="false">Near me</button>
+          <label class="menu__label" id="radiusLabel" hidden>Within
+            <input id="radius" type="range" min="2" max="20" step="1" value="10"> <output id="radiusOut">10 km</output>
+          </label>
+          <label class="menu__label">Price
+            <input class="menu__input menu__input--num" id="minPrice" type="number" inputmode="numeric" min="0" placeholder="min">
+            <span aria-hidden="true">–</span>
+            <input class="menu__input menu__input--num" id="maxPrice" type="number" inputmode="numeric" min="0" placeholder="max" aria-label="Maximum price">
+          </label>
+          <label class="menu__label menu__push">Sort
+            <select class="menu__input" id="sort">
+              <option value="recommended">Best match</option>
+              <option value="newest">Newest</option>
+              <option value="price_asc">Price: low to high</option>
+              <option value="price_desc">Price: high to low</option>
+            </select>
+          </label>
+          <button class="chip" type="button" id="clear">Clear</button>
         </div>
-    </header>
+        <p class="menu__error" id="filterError" role="alert" hidden></p>
+      </div>
+    </form>
 
-    <main class="section">
-        <div class="container">
-            <div class="section-heading">
-                <span class="eyebrow">Handcrafted & Local</span>
-                <h2>Explore Marketplace</h2>
-                <p>Discover unique products made by independent women entrepreneurs.</p>
-            </div>
+    <section class="results" id="results" tabindex="-1">
+      <div class="wrap">
+        <p class="results__count hand" id="count" aria-live="polite"></p>
+        <div class="tags" id="tags"></div>
+        <div id="status"></div>
+        <nav class="pager" id="pager" aria-label="Pages" hidden></nav>
+      </div>
+    </section>
+  </main>
 
-            <!-- Controls: search, category, sort -->
-            <div class="filter-bar">
-                <input type="search" id="searchInput" class="form-control" placeholder="Search products or craft types..." aria-label="Search products" autocomplete="off">
-
-                <select id="categoryFilter" class="form-control" aria-label="Category">
-                    <option value="">All Categories</option>
-                </select>
-
-                <select id="sortFilter" class="form-control" aria-label="Sort products">
-                    <option value="recommended">Sort: Recommended</option>
-                    <option value="newest">Sort: Newest</option>
-                    <option value="price_asc">Price: Low to High</option>
-                    <option value="price_desc">Price: High to Low</option>
-                </select>
-            </div>
-
-            <!-- Controls: price range, near me -->
-            <div class="filter-row">
-                <div class="filter-price">
-                    <input type="number" id="minPrice" class="form-control" min="0" step="1" inputmode="numeric" placeholder="Min &#8377;" aria-label="Minimum price">
-                    <span>to</span>
-                    <input type="number" id="maxPrice" class="form-control" min="0" step="1" inputmode="numeric" placeholder="Max &#8377;" aria-label="Maximum price">
-                </div>
-
-                <button type="button" id="nearMeBtn" class="btn btn-secondary" aria-pressed="false">Near me</button>
-
-                <select id="radiusFilter" class="form-control" aria-label="Search radius" hidden>
-                    <option value="">Any distance</option>
-                    <option value="5">Within 5 km</option>
-                    <option value="10">Within 10 km</option>
-                    <option value="25">Within 25 km</option>
-                    <option value="50">Within 50 km</option>
-                </select>
-
-                <button type="button" id="clearFilters" class="btn btn-secondary">Clear filters</button>
-            </div>
-
-            <p id="filterMessage" class="form-error" role="alert" hidden></p>
-            <p id="resultsSummary" class="results-summary" aria-live="polite"></p>
-
-            <!-- Dynamic Product Grid -->
-            <div class="product-preview-grid" id="marketplaceGrid" aria-busy="false">
-                <!-- Populated by js/pages/public/marketplace.js -->
-            </div>
-
-            <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
-        </div>
-    </main>
-
-    <script src="../../js/core/utils.js"></script>
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/services/productService.js"></script>
-    <script src="../../js/services/cartService.js"></script>
-    <script src="../../js/toast.js"></script>
-    <script src="../../js/cart-action.js"></script>
-    <script src="../../js/nav.js"></script>
-    <script src="../../js/core/app.js"></script>
-    <script src="../../js/pages/public/marketplace.js"></script>
-    <script src="../../js/core/decor.js"></script>
+  <footer class="site-footer"></footer>
 </body>
 </html>

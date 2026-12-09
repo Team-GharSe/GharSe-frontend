@@ -1,0 +1,9 @@
+.store { padding: 2rem 0 6rem; }
+.back { display: inline-block; color: var(--terracotta); font: 700 1.5rem var(--font-hand); }
+.back:hover { text-decoration: underline wavy; }
+.maker-card { position: relative; max-width: 520px; margin: 2.2rem 0 4rem 8px; padding: 1.8rem 1.8rem 1.6rem 3rem; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: var(--shadow); rotate: -1.5deg; }
+.maker-card::before { content: ""; position: absolute; left: 16px; top: 12px; bottom: 12px; border-left: 3px dotted var(--ink); }
+.maker-card .sticker { top: -16px; right: -10px; }
+.maker-card h1 { font-size: clamp(2rem, 5vw, 3.4rem); overflow-wrap: anywhere; }
+.maker-card p { margin-top: .5rem; font-weight: 700; }
+.store__title { margin-bottom: 2rem; font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
