@@ -1,0 +1,16 @@
+:root {
+  --cream: #F7EBD7; --sand: #EFD9B8; --paper: #FFF8E8;
+  --orange: #E2761F; --terracotta: #C5684F; --teal: #1F5C4E;
+  --ink: #2A1E16; --butter: #F5C84B; --chilli: #C93D26;
+  --sage: #BFD8C8; --peach: #F6C79B;
+
+  --font-display: "Bagel Fat One", "Rubik", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "DM Mono", ui-monospace, monospace; /* data only */
+
+  --radius: 18px; --radius-lg: 28px;
+  --shadow: 6px 6px 0 var(--ink); --shadow-sm: 4px 4px 0 var(--ink);
+  --wrap: min(1180px, calc(100% - 32px));
+  --header-h: 66px;
+}

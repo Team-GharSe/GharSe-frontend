@@ -1,669 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta
-        name="description"
-        content="A modern marketplace connecting independent women entrepreneurs with buyers."
-    >
-
-    <title>GharSe Marketplace</title>
-
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- Global styles -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/pages/home.css">
-    <link rel="stylesheet" href="css/responsive.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GharSe: made at home, near you</title>
+  <meta name="description" content="Home-made food, crafts and tailoring from makers near you in Mumbai.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+  <script type="module" src="js/pages/home.js"></script>
 </head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"></header>
 
-<body>
-
-    <!-- =========================
-         SITE HEADER
-    ========================== -->
-    <header class="site-header">
-        <div class="container header-inner">
-
-            <a href="index.html" class="brand">
-                <span class="brand-mark">G</span>
-
-                <span class="brand-name">
-                    GharSe
-                </span>
-            </a>
-
-            <nav class="main-nav" aria-label="Main navigation"></nav>
-
-            <button
-                class="mobile-menu-button"
-                id="mobileMenuButton"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="hand hero__kicker">mumbai's home makers, pinned up in one place</p>
+          <h1>Somebody <span class="pill"></span> near you <span class="pill pill--teal"></span> <span class="hl">makes it</span> at home.</h1>
+          <p class="hero__sub">Food, crafts and tailoring from people working at their own kitchen tables.</p>
+          <form class="finder" action="pages/marketplace/marketplace.html">
+            <span>I'm after</span>
+            <select id="finderCategory" name="category_id" aria-label="Category"><option value="">anything</option></select>
+            <span>near</span>
+            <select name="near" aria-label="Where"><option value="">anywhere</option><option value="1">me</option></select>
+            <button class="btn" type="submit">Go →</button>
+          </form>
         </div>
-    </header>
-
-
-    <main>
-
-        <!-- =========================
-             HERO
-        ========================== -->
-        <section class="hero-section">
-
-            <div class="container hero-grid">
-
-                <div class="hero-content">
-
-                    <span class="eyebrow">
-                        Made by people. Chosen by you.
-                    </span>
-
-                    <h1>
-                        Discover products
-                        <span>with a story.</span>
-                    </h1>
-
-                    <p class="hero-description">
-                        Explore thoughtful products made by independent
-                        women entrepreneurs and support the businesses
-                        behind every creation.
-                    </p>
-
-                    <div class="hero-actions">
-
-                        <a
-                            href="pages/marketplace/marketplace.html"
-                            class="btn btn-primary btn-large"
-                        >
-                            Explore Marketplace
-                        </a>
-
-                        <a
-                            href="pages/auth/signup.html?role=seller"
-                            class="btn btn-secondary btn-large"
-                        >
-                            Start Selling
-                        </a>
-
-                    </div>
-
-                    <div class="hero-trust">
-
-                        <div class="trust-item">
-                            <strong>Local</strong>
-                            <span>Independent sellers</span>
-                        </div>
-
-                        <div class="trust-divider"></div>
-
-                        <div class="trust-item">
-                            <strong>Curated</strong>
-                            <span>Thoughtfully made products</span>
-                        </div>
-
-                        <div class="trust-divider"></div>
-
-                        <div class="trust-item">
-                            <strong>Human</strong>
-                            <span>Real businesses behind them</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="hero-visual">
-
-                    <div class="hero-image-card hero-image-main">
-
-                        <img
-                            class="hero-art"
-                            src="images/illustrations/hero-women-kneading.webp"
-                            alt="Two women kneading and rolling dough together at a wooden table"
-                            width="1200"
-                            height="800"
-                        >
-
-                    </div>
-
-                    <div class="hero-floating-card">
-
-                        <div class="floating-icon">
-                            ✦
-                        </div>
-
-                        <div>
-                            <strong>Independent makers</strong>
-                            <span>Building businesses every day</span>
-                        </div>
-
-                    </div>
-
-                    <div class="hero-decoration hero-decoration-one"></div>
-                    <div class="hero-decoration hero-decoration-two"></div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             HOW IT WORKS
-        ========================== -->
-        <section class="section how-section">
-
-            <img
-                class="deco-sprig deco-sprig-steps"
-                src="images/illustrations/olive-branch.webp"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-            >
-
-            <div class="container">
-
-                <div class="section-heading centered">
-
-                    <span class="eyebrow">
-                        Simple by design
-                    </span>
-
-                    <h2>
-                        From discovery to doorstep.
-                    </h2>
-
-                    <p>
-                        A simple marketplace experience designed
-                        for buyers and independent sellers alike.
-                    </p>
-
-                </div>
-
-
-                <div class="steps-grid">
-
-                    <article class="step-card">
-
-                        <span class="step-number">
-                            01
-                        </span>
-
-                        <div class="step-icon">
-                            <img
-                                class="step-art"
-                                src="images/illustrations/clay-bowl-hands.webp"
-                                alt=""
-                                width="400"
-                                height="300"
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <h3>
-                            Discover
-                        </h3>
-
-                        <p>
-                            Browse products from independent
-                            entrepreneurs across different categories.
-                        </p>
-
-                    </article>
-
-
-                    <article class="step-card">
-
-                        <span class="step-number">
-                            02
-                        </span>
-
-                        <div class="step-icon">
-                            <img
-                                class="step-art"
-                                src="images/illustrations/spice-bowl.webp"
-                                alt=""
-                                width="400"
-                                height="300"
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <h3>
-                            Choose
-                        </h3>
-
-                        <p>
-                            Find something you love and learn more
-                            about the person and business behind it.
-                        </p>
-
-                    </article>
-
-
-                    <article class="step-card">
-
-                        <span class="step-number">
-                            03
-                        </span>
-
-                        <div class="step-icon">
-                            <img
-                                class="step-art"
-                                src="images/illustrations/parcel-olive.webp"
-                                alt=""
-                                width="400"
-                                height="300"
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <h3>
-                            Support
-                        </h3>
-
-                        <p>
-                            Purchase directly through a simple,
-                            transparent shopping experience.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             NEWEST PRODUCTS
-        ========================== -->
-        <section class="section trending-section">
-
-            <div class="container">
-
-                <div class="section-heading section-heading-row">
-
-                    <div>
-
-                        <span class="eyebrow">
-                            Discover something new
-                        </span>
-
-                        <h2>
-                            New arrivals
-                        </h2>
-
-                    </div>
-
-                    <a
-                        href="pages/marketplace/marketplace.html"
-                        class="text-link"
-                    >
-                        View marketplace →
-                    </a>
-
-                </div>
-
-
-                <!-- Filled by js/pages/home.js (sort: newest) -->
-                <div class="product-preview-grid" id="trendingProducts">
-                    <p class="state-message">Loading products...</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             MISSION
-        ========================== -->
-        <section class="section mission-section">
-
-            <div class="container mission-grid">
-
-                <div class="mission-visual">
-                    <img
-                        class="mission-art"
-                        src="images/illustrations/mission-hands-parcel.webp"
-                        alt="Two hands passing a small wrapped parcel from one person to another"
-                        width="1200"
-                        height="800"
-                        loading="lazy"
-                    >
-                </div>
-
-
-                <div class="mission-content">
-
-                    <span class="eyebrow">
-                        Why GharSe
-                    </span>
-
-                    <h2>
-                        A marketplace that keeps
-                        people at the center.
-                    </h2>
-
-                    <p>
-                        Every product represents someone's skill,
-                        effort and ambition. GharSe gives independent
-                        entrepreneurs a digital space to showcase
-                        their work while helping buyers discover
-                        products with a human story behind them.
-                    </p>
-
-                    <div class="mission-points">
-
-                        <div class="mission-point">
-
-                            <span class="mission-point-icon">
-                                ✓
-                            </span>
-
-                            <div>
-                                <strong>
-                                    Built around real sellers
-                                </strong>
-
-                                <p>
-                                    Discover independent businesses
-                                    rather than anonymous listings.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="mission-point">
-
-                            <span class="mission-point-icon">
-                                ✓
-                            </span>
-
-                            <div>
-                                <strong>
-                                    Simple for everyone
-                                </strong>
-
-                                <p>
-                                    Clear navigation and accessible
-                                    experiences for buyers and sellers.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="mission-point">
-
-                            <span class="mission-point-icon">
-                                ✓
-                            </span>
-
-                            <div>
-                                <strong>
-                                    Designed to grow
-                                </strong>
-
-                                <p>
-                                    A modular foundation that can evolve
-                                    into a larger marketplace.
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             CATEGORIES
-        ========================== -->
-        <section class="section categories-section">
-
-            <div class="container">
-
-                <div class="section-heading centered">
-
-                    <span class="eyebrow">
-                        Explore by category
-                    </span>
-
-                    <h2>
-                        Find something that feels like you.
-                    </h2>
-
-                </div>
-
-                <!-- Filled by js/pages/home.js from GET /v1/categories -->
-                <div class="category-grid" id="homeCategoryGrid" aria-busy="true">
-                    <p class="state-message">Loading categories...</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             SELLER CTA
-        ========================== -->
-        <section class="seller-cta-section">
-
-            <div class="container">
-
-                <div class="seller-cta">
-
-                    <div>
-
-                        <span class="eyebrow">
-                            Have something to sell?
-                        </span>
-
-                        <h2>
-                            Turn your craft into a business.
-                        </h2>
-
-                        <p>
-                            Create your storefront and let more people
-                            discover what you make.
-                        </p>
-
-                    </div>
-
-                    <div class="seller-art" aria-hidden="true">
-                        <img
-                            src="images/illustrations/clay-pot.webp"
-                            alt=""
-                            width="600"
-                            height="600"
-                            loading="lazy"
-                        >
-                    </div>
-
-                    <a
-                        href="pages/auth/signup.html?role=seller"
-                        class="btn btn-light btn-large"
-                    >
-                        Start Selling
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             BUYER CTA
-        ========================== -->
-        <section class="section buyer-cta-section">
-
-            <div class="container buyer-cta">
-
-                <img
-                    class="buyer-art"
-                    src="images/illustrations/basket-gift.webp"
-                    alt=""
-                    width="600"
-                    height="600"
-                    loading="lazy"
-                >
-
-                <span class="eyebrow">
-                    Just here to shop?
-                </span>
-
-                <h2>
-                    Create a buyer account and start discovering.
-                </h2>
-
-                <p>
-                    Save your details, track orders, and check out faster.
-                </p>
-
-                <a
-                    href="pages/auth/signup.html?role=buyer"
-                    class="btn btn-primary btn-large"
-                >
-                    Become a Buyer
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =========================
-         FOOTER
-    ========================== -->
-    <footer class="site-footer">
-
-        <img
-            class="deco-sprig deco-sprig-footer"
-            src="images/illustrations/olive-branch.webp"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-        >
-
-        <div class="container footer-grid">
-
-            <div class="footer-brand">
-
-                <a href="index.html" class="brand brand-footer">
-                    <span class="brand-mark">G</span>
-                    <span class="brand-name">GharSe</span>
-                </a>
-
-                <p>
-                    A marketplace built around independent
-                    entrepreneurs and the products they create.
-                </p>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h3>Explore</h3>
-
-                <a href="pages/marketplace/marketplace.html">
-                    Marketplace
-                </a>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h3>Sell</h3>
-
-                <a href="pages/auth/signup.html?role=seller">
-                    Start Selling
-                </a>
-
-                <a href="pages/auth/login.html">
-                    Seller Login
-                </a>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h3>Account</h3>
-
-                <a href="pages/auth/login.html">
-                    Login
-                </a>
-
-                <a href="pages/auth/signup.html?role=buyer">
-                    Sign Up
-                </a>
-
-            </div>
-
+        <div class="cluster" id="heroTags"></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <section class="lane" data-bg="cream">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What's on the <span class="hl">stove.</span></h2>
+          <p class="hand">(newest first, ready dates are estimates)</p>
         </div>
-
-
-        <div class="container footer-bottom">
-
-            <span>
-                © 2026 GharSe Marketplace
-            </span>
-
-            <span>
-                Built with people at the center.
-            </span>
-
+        <div class="board">
+          <div class="board__rail"><span>Ready-by board</span><span>Mumbai</span></div>
+          <ol class="board__rows" id="boardRows" aria-live="polite"></ol>
         </div>
+        <div class="stats">
+          <div class="stat" style="--r:-2deg"><b id="statProducts">–</b><span>things listed</span></div>
+          <div class="stat" style="--r:1.5deg"><b id="statCategories">–</b><span>kinds of craft</span></div>
+          <div class="stat" style="--r:-1deg"><b>0</b><span>warehouses</span></div>
+        </div>
+      </div>
+    </section>
 
-    </footer>
+    <section class="shelf" data-bg="sand">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Start with what you need</h2>
+          <p class="hand">(tap anything on the shelf)</p>
+        </div>
+        <div class="shelf__row" id="shelfTop"></div>
+        <div class="shelf__row shelf__row--back" id="shelfBottom"></div>
+      </div>
+    </section>
 
+    <section class="wall" data-bg="cream">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="note-title"><p class="hand">just pinned</p><h2>Fresh tags on the wall</h2></div>
+        </div>
+        <div class="tags" id="freshTags"></div>
+        <a class="btn" href="pages/marketplace/marketplace.html">See the whole wall →</a>
+      </div>
+    </section>
 
-    <script src="js/config.js"></script>
-    <script src="js/core/utils.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/services/productService.js"></script>
-    <script src="js/toast.js"></script>
-    <script src="js/nav.js"></script>
-    <script src="js/core/app.js"></script>
-    <script src="js/pages/home.js"></script>
+    <section class="lanes">
+      <div class="wrap">
+        <p class="hand">the lane, as the crow flies</p>
+        <h2>Closer than you <span class="hl">think.</span></h2>
+        <div class="lanes__grid">
+          <div>
+            <div class="map" id="map">
+              <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <path class="road" d="M-20 290C180 250 360 360 560 310S880 250 1020 300M300-20C340 160 270 400 320 580M680-20C640 180 730 400 690 580M-20 480C200 450 420 520 560 450M760-20C820 110 880 190 1020 170"/>
+                <circle class="ring" cx="500" cy="280" r="120"/>
+                <circle class="ring" cx="500" cy="280" r="260"/>
+              </svg>
+              <span class="here" id="here"><b class="hand">you're here</b></span>
+              <div id="pins"></div>
+            </div>
+            <p class="hand">(pins are approximate, to keep homes private)</p>
+            <button class="btn" type="button" id="locate">Use my location</button>
+          </div>
+          <aside class="visit" id="pinCard" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
 
-    <script src="js/core/decor.js"></script>
+    <section class="notes" data-bg="sand">
+      <div class="wrap">
+        <h2 id="notesTitle">How the lane works</h2>
+        <div class="notes__wall" id="notes"></div>
+      </div>
+    </section>
+
+    <section class="cta" data-bg="cream">
+      <div class="wrap cta__grid">
+        <div>
+          <p class="hand">for the ones who make things</p>
+          <h2>Make something at home? <span class="hl">Pin a tag.</span></h2>
+          <p>List what you make, choose how it reaches buyers, and get paid online.</p>
+          <a class="btn btn--ink" id="sellLink" href="pages/auth/signup.html?role=seller">Pin your first tag →</a>
+        </div>
+        <aside class="visit visit--blank" aria-hidden="true">
+          <span class="sticker sticker--red">you, soon</span>
+          <h3>Your shop here</h3>
+          <p class="hand">your story, your prices</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
 </body>
 </html>

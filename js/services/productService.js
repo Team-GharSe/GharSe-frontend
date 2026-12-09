@@ -1,256 +1,49 @@
-/**
- * GharSe - Product / catalog service.
- *
- * Wraps: GET /v1/products/search, /v1/products/{id}, /v1/products/{id}/eta,
- *        /v1/products/{id}/reviews, /v1/categories,
- *        GET /v1/seller/me/products, POST /v1/products, PUT /v1/products/{id},
- *        DELETE /v1/products/{id}, POST /v1/products/{id}/photos,
- *        DELETE /v1/products/{id}/photos/{imageId}.
- *
- * All knowledge of the backend's field names lives in this file. Each field is
- * read by camelCase name first, then by its snake_case twin.
- *
- * Image URLs come back root-relative (/uploads/...). assetUrl() puts the backend
- * origin in front, so photos load from the API server, not the frontend server.
- *
- * Needs: js/config.js, js/api.js.
- */
-var ProductService = (function () {
+import { api } from "../core/api.js";
+import { API_BASE_URL } from "../config.js";
 
-    function toSnake(name) {
-        return name.replace(/([A-Z])/g, "_$1").toLowerCase();
-    }
+/** "/uploads/x.jpg" -> full URL on the API server. */
+export function assetUrl(path) {
+  return path ? new URL(path, API_BASE_URL).href : null;
+}
 
-    /** First defined, non-null value among the given field names. */
-    function pick(obj, names, fallback) {
-        if (!obj) return fallback;
-        for (var i = 0; i < names.length; i++) {
-            var camel = names[i];
-            if (obj[camel] !== undefined && obj[camel] !== null) return obj[camel];
-            var snake = toSnake(camel);
-            if (obj[snake] !== undefined && obj[snake] !== null) return obj[snake];
-        }
-        return fallback;
-    }
+function toSummary(raw) {
+  return {
+    id: raw.id,
+    name: raw.name ?? "",
+    price: Number(raw.price),
+    categoryId: raw.categoryId,
+    categoryName: raw.categoryName ?? "",
+    sellerId: raw.sellerProfileId ?? raw.sellerId,
+    sellerName: raw.sellerName ?? "",
+    fulfilmentType: raw.fulfilmentType,
+    inStock: raw.inStock !== false,
+    imageUrl: assetUrl(raw.imageUrl),
+    isVerified: raw.verified === true,
+    averageRating: Number(raw.averageRating ?? 0),
+    reviewCount: raw.reviewCount ?? 0,
+    distanceKm: raw.distanceKm ?? null,
+  };
+}
 
-    function toNumber(value, fallback) {
-        if (value === null || value === undefined || value === "") return fallback;
-        var n = Number(value);
-        return isNaN(n) ? fallback : n;
-    }
+const productPath = (id) => `/products/${encodeURIComponent(id)}`;
 
-    /** Accepts a bare array or a paged wrapper ({items} / {content}). */
-    function toList(data) {
-        if (Array.isArray(data)) return data;
-        if (data && Array.isArray(data.items)) return data.items;
-        if (data && Array.isArray(data.content)) return data.content;
-        return [];
-    }
+export async function searchProducts({ q, categoryId, minPrice, maxPrice, lat, lng, radiusKm, sort, page = 1, pageSize = 12 } = {}) {
+  const data = await api.get("/products/search", {
+    q, category_id: categoryId, min_price: minPrice, max_price: maxPrice,
+    lat, lng, radius_km: radiusKm, sort, page, page_size: pageSize,
+  });
+  return {
+    items: data.items.map(toSummary),
+    page: data.page,
+    pageSize: data.pageSize,
+    totalItems: data.totalItems,
+    totalPages: Math.max(1, Math.ceil(data.totalItems / data.pageSize)),
+  };
+}
 
-    /** Backend origin without the /v1 suffix, e.g. "http://localhost:8080". */
-    function apiOrigin() {
-        var base = (typeof CONFIG !== "undefined" && CONFIG.API_BASE_URL) ? CONFIG.API_BASE_URL : "";
-        return base.replace(/\/v1\/?$/, "").replace(/\/$/, "");
-    }
+export const getCategories = () => api.get("/categories");
 
-    /** "/uploads/products/x.jpg" -> "http://localhost:8080/uploads/products/x.jpg". Absolute URLs pass through. */
-    function assetUrl(path) {
-        if (!path) return null;
-        if (/^https?:\/\//i.test(path)) return path;
-        return apiOrigin() + (path.charAt(0) === "/" ? path : "/" + path);
-    }
+/** Ready stock: { inStock, quantityRemaining }. Made to order: { estimatedReadyDate }. */
+export const getEta = (id) => api.get(`${productPath(id)}/eta`);
 
-    /** Photos as [{ id, url, displayOrder }]. Accepts objects or plain URL strings. */
-    function normalizePhotos(raw) {
-        var list = pick(raw, ["images"], []);
-        if (!Array.isArray(list)) return [];
-        return list.map(function (img, index) {
-            if (typeof img === "string") {
-                return { id: null, url: assetUrl(img), displayOrder: index };
-            }
-            return {
-                id: pick(img, ["id"], null),
-                url: assetUrl(pick(img, ["imageUrl", "url"], null)),
-                displayOrder: toNumber(pick(img, ["displayOrder"], index), index)
-            };
-        }).filter(function (p) { return !!p.url; })
-          .sort(function (a, b) { return a.displayOrder - b.displayOrder; });
-    }
-
-    function normalizeSummary(raw) {
-        return {
-            id: pick(raw, ["productId", "id"], null),
-            name: String(pick(raw, ["name"], "")),
-            price: toNumber(pick(raw, ["price"], null), 0),
-            categoryId: pick(raw, ["categoryId"], null),
-            categoryName: String(pick(raw, ["categoryName", "category"], "")),
-            sellerId: pick(raw, ["sellerProfileId", "sellerId"], null),
-            sellerName: String(pick(raw, ["sellerName", "businessName"], "")),
-            fulfilmentType: String(pick(raw, ["fulfilmentType"], "")),
-            inStock: pick(raw, ["inStock"], true) !== false,
-            imageUrl: assetUrl(pick(raw, ["imageUrl", "primaryImageUrl"], null)),
-            isVerified: pick(raw, ["isVerified", "verified"], false) === true,
-            averageRating: toNumber(pick(raw, ["averageRating"], null), 0),
-            reviewCount: toNumber(pick(raw, ["reviewCount"], null), 0),
-            distanceKm: toNumber(pick(raw, ["distanceKm"], null), null)
-        };
-    }
-
-    function normalizeDetail(raw) {
-        var product = normalizeSummary(raw);
-        var photos = normalizePhotos(raw);
-
-        product.photos = photos;
-        product.images = photos.map(function (p) { return p.url; });
-        if (product.images.length === 0 && product.imageUrl) product.images.push(product.imageUrl);
-
-        product.description = String(pick(raw, ["description"], ""));
-        product.supportsSelfDelivery = pick(raw, ["supportsSelfDelivery"], false) === true;
-        product.supportsPickup = pick(raw, ["supportsPickup"], false) === true;
-        product.supportsPostal = pick(raw, ["supportsPostal"], false) === true;
-        product.deliveryRadiusKm = toNumber(pick(raw, ["deliveryRadiusKm"], null), null);
-        product.productionTimeMinutesPerUnit = toNumber(pick(raw, ["productionTimeMinutesPerUnit"], null), null);
-        return product;
-    }
-
-    /** Seller's own listing: adds the active flag, stock/production fields and photos with ids. */
-    function normalizeOwn(raw) {
-        var product = normalizeSummary(raw);
-        var photos = normalizePhotos(raw);
-
-        product.photos = photos;
-        product.images = photos.map(function (p) { return p.url; });
-        product.description = String(pick(raw, ["description"], ""));
-        product.active = pick(raw, ["active"], true) !== false;
-        product.inventoryQty = toNumber(pick(raw, ["inventoryQty"], null), null);
-        product.productionTimeMinutesPerUnit = toNumber(pick(raw, ["productionTimeMinutesPerUnit"], null), null);
-        product.supportsSelfDelivery = pick(raw, ["supportsSelfDelivery"], false) === true;
-        product.supportsPickup = pick(raw, ["supportsPickup"], false) === true;
-        product.supportsPostal = pick(raw, ["supportsPostal"], false) === true;
-        product.deliveryRadiusKm = toNumber(pick(raw, ["deliveryRadiusKm"], null), null);
-        return product;
-    }
-
-    function normalizeEta(raw) {
-        return {
-            inStock: pick(raw, ["inStock"], null),
-            quantityRemaining: toNumber(pick(raw, ["quantityRemaining"], null), null),
-            estimatedReadyDate: pick(raw, ["estimatedReadyDate"], null)
-        };
-    }
-
-    function normalizeReview(raw) {
-        return {
-            id: pick(raw, ["reviewId", "id"], null),
-            rating: toNumber(pick(raw, ["rating"], null), 0),
-            comment: String(pick(raw, ["comment"], "")),
-            createdAt: pick(raw, ["createdAt"], null),
-            reviewerName: String(pick(raw, ["reviewerName", "buyerName"], ""))
-        };
-    }
-
-    function normalizeCategory(raw) {
-        return {
-            id: pick(raw, ["categoryId", "id"], null),
-            name: String(pick(raw, ["name"], ""))
-        };
-    }
-
-    function productPath(productId) {
-        return "/products/" + encodeURIComponent(productId);
-    }
-
-    return {
-
-        /**
-         * options: { q, categoryId, minPrice, maxPrice, lat, lng, radiusKm,
-         *            sort, page (1-based), pageSize }
-         * Returns { items, page, pageSize, totalItems, totalPages }.
-         */
-        search: async function (options) {
-            options = options || {};
-            var requestedPage = toNumber(options.page, 1);
-            var requestedSize = toNumber(options.pageSize, 12);
-
-            var data = await Api.get("/products/search", {
-                q: options.q,
-                category_id: options.categoryId,
-                min_price: options.minPrice,
-                max_price: options.maxPrice,
-                lat: options.lat,
-                lng: options.lng,
-                radius_km: options.radiusKm,
-                sort: options.sort,
-                page: requestedPage,
-                page_size: requestedSize
-            });
-
-            var items = toList(data).map(normalizeSummary);
-            var pageSize = toNumber(pick(data, ["pageSize"], null), requestedSize);
-            var totalItems = toNumber(pick(data, ["totalItems", "totalElements"], null), items.length);
-            var totalPages = toNumber(pick(data, ["totalPages"], null), Math.ceil(totalItems / pageSize));
-
-            return {
-                items: items,
-                page: toNumber(pick(data, ["page"], null), requestedPage),
-                pageSize: pageSize,
-                totalItems: totalItems,
-                totalPages: Math.max(1, totalPages)
-            };
-        },
-
-        getById: async function (productId) {
-            return normalizeDetail(await Api.get(productPath(productId)));
-        },
-
-        /** READY_STOCK -> { inStock, quantityRemaining }; MADE_TO_ORDER -> { estimatedReadyDate } */
-        getEta: async function (productId) {
-            return normalizeEta(await Api.get(productPath(productId) + "/eta"));
-        },
-
-        getReviews: async function (productId) {
-            return toList(await Api.get(productPath(productId) + "/reviews")).map(normalizeReview);
-        },
-
-        getCategories: async function () {
-            return toList(await Api.get("/categories")).map(normalizeCategory);
-        },
-
-        /** Seller's own listings, active and removed (includes is_active = false). */
-        getMine: async function () {
-            return toList(await Api.get("/seller/me/products")).map(normalizeOwn);
-        },
-
-        /** Create: POST /v1/products. Returns the raw ProductResponse (use .id). */
-        create: async function (payload) {
-            return Api.post("/products", payload);
-        },
-
-        /** Edit: PUT /v1/products/{id}. */
-        update: async function (productId, payload) {
-            return Api.put(productPath(productId), payload);
-        },
-
-        /** Soft delete: DELETE /v1/products/{id}. The server sets is_active = false. */
-        deactivate: async function (productId) {
-            return Api.del(productPath(productId));
-        },
-
-        /**
-         * Upload photos: POST /v1/products/{id}/photos, multipart field "files".
-         * files: a FileList or array of File objects. Returns the updated product (normalized).
-         */
-        uploadPhotos: async function (productId, files) {
-            var form = new FormData();
-            Array.prototype.forEach.call(files, function (file) {
-                form.append("files", file);
-            });
-            return normalizeOwn(await Api.upload(productPath(productId) + "/photos", form));
-        },
-
-        /** Remove one photo: DELETE /v1/products/{id}/photos/{imageId}. Returns the updated product (normalized). */
-        removePhoto: async function (productId, photoId) {
-            return normalizeOwn(await Api.del(productPath(productId) + "/photos/" + encodeURIComponent(photoId)));
-        }
-    };
-})();
+export const getReviews = (id) => api.get(`${productPath(id)}/reviews`);
