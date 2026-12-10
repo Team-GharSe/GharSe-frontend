@@ -1,0 +1,14 @@
+.profile { padding: 3.5rem 0 7rem; }
+.profile .wrap { display: grid; justify-items: center; }
+.profile__hand { color: var(--terracotta); margin-bottom: 1.6rem; text-align: center; }
+.card { position: relative; width: min(560px, 100%); padding: 2.2rem 2rem 2rem; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 7px 7px 0 var(--ink); }
+.card::before { content: ""; position: absolute; top: -16px; left: 50%; width: 110px; height: 30px; translate: -50% 0; rotate: -2deg; background: var(--butter); border: 2px solid var(--ink); }
+.card h1 { font-size: 2.2rem; }
+.card__role { display: inline-block; margin: .5rem 0 1.4rem; padding: .2rem .8rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--sage); font-weight: 700; font-size: .85rem; }
+.card form { display: grid; gap: 1.1rem; }
+.card textarea.input { min-height: 5rem; resize: vertical; }
+.card .input[readonly] { background: var(--sand); opacity: .8; }
+.card__error { padding: .7rem .9rem; border: 2px dashed var(--chilli); border-radius: 12px; color: var(--chilli); font-weight: 700; }
+.card__actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+.card__actions .btn { flex: 1; }
+@media (max-width: 480px) { .card { padding-inline: 1.2rem; } }

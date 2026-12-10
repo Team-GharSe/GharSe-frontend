@@ -47,3 +47,8 @@
 /* loading, empty and error states */
 .state { max-width: 460px; margin: 2rem auto; padding: 2rem; text-align: center; background: var(--paper); color: var(--ink); border: 3px dashed var(--ink); border-radius: var(--radius-lg); rotate: -1deg; }
 .state p { margin: .4rem 0 1rem; }
+
+/* status badge (orders, seller pages) */
+.badge { padding: .2rem .7rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--butter); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.badge[data-status="DELIVERED"] { background: var(--sage); }
+.badge[data-status="READY"], .badge[data-status="OUT_FOR_DELIVERY"] { background: var(--peach); }

@@ -1,54 +1,56 @@
-/**
- * GharSe - Buyer order service.
- *
- * Wraps: GET /v1/orders/me, GET /v1/orders/{orderId}.
- * Totals are not computed here (NFR15). The server sends none, so the page
- * shows item price and quantity only.
- *
- * Needs: js/config.js, js/api.js.
- */
-var OrderService = (function () {
+import { api } from "../core/api.js";
 
-    var STATUS_STEPS = ["CONFIRMED", "IN_PRODUCTION", "READY", "OUT_FOR_DELIVERY", "DELIVERED"];
+export const STATUS_STEPS = [
+  { code: "CONFIRMED", label: "Confirmed" },
+  { code: "IN_PRODUCTION", label: "In production" },
+  { code: "READY", label: "Ready" },
+  { code: "OUT_FOR_DELIVERY", label: "Out for delivery" },
+  { code: "DELIVERED", label: "Delivered" },
+];
 
-    function toNumber(value, fallback) {
-        if (value === null || value === undefined || value === "") return fallback;
-        var n = Number(value);
-        return isNaN(n) ? fallback : n;
-    }
+export const MODE_LABELS = { SELF_DELIVERY: "Delivered by the maker", PICKUP: "Pickup", POSTAL: "Sent by post" };
 
-    function normalizeItem(raw) {
-        return {
-            orderItemId: raw.orderItemId,
-            productId: raw.productId,
-            name: String(raw.productNameSnapshot || ""),
-            unitPrice: toNumber(raw.priceSnapshot, 0),
-            quantity: toNumber(raw.quantity, 0)
-        };
-    }
+const toNumber = (value, fallback = 0) => {
+  const n = Number(value);
+  return value === null || value === undefined || value === "" || Number.isNaN(n) ? fallback : n;
+};
 
-    function normalizeOrder(raw) {
-        return {
-            orderId: raw.orderId,
-            status: String(raw.status || ""),
-            fulfilmentMode: String(raw.fulfilmentModeSelected || ""),
-            deliveryAddress: raw.deliveryAddressSnapshot || "",
-            createdAt: raw.createdAt ? new Date(raw.createdAt) : null,
-            updatedAt: raw.updatedAt ? new Date(raw.updatedAt) : null,
-            items: Array.isArray(raw.items) ? raw.items.map(normalizeItem) : []
-        };
-    }
+function toItem(raw) {
+  return {
+    orderItemId: raw.orderItemId,
+    productId: raw.productId,
+    name: String(raw.productNameSnapshot || ""),
+    unitPrice: toNumber(raw.priceSnapshot),
+    quantity: toNumber(raw.quantity),
+  };
+}
 
-    return {
-        STATUS_STEPS: STATUS_STEPS,
+function toOrder(raw) {
+  return {
+    orderId: raw.orderId,
+    status: String(raw.status || ""),
+    fulfilmentMode: String(raw.fulfilmentModeSelected || ""),
+    deliveryAddress: raw.deliveryAddressSnapshot || "",
+    createdAt: raw.createdAt || null,
+    items: Array.isArray(raw.items) ? raw.items.map(toItem) : [],
+  };
+}
 
-        listMine: async function () {
-            var data = await Api.get("/orders/me");
-            return Array.isArray(data) ? data.map(normalizeOrder) : [];
-        },
+/** GET /orders/me (the server sorts newest first). */
+export async function listMyOrders() {
+  const data = await api.get("/orders/me");
+  return Array.isArray(data) ? data.map(toOrder) : [];
+}
 
-        getById: async function (orderId) {
-            return normalizeOrder(await Api.get("/orders/" + encodeURIComponent(orderId)));
-        }
-    };
-})();
+/** GET /orders/{id}. The server checks the order belongs to you. */
+export async function getOrder(orderId) {
+  return toOrder(await api.get(`/orders/${encodeURIComponent(orderId)}`));
+}
+
+/** POST /order-items/{id}/review. The server decides ownership, DELIVERED and one-per-item. */
+export function submitReview(orderItemId, rating, comment) {
+  return api.post(`/order-items/${encodeURIComponent(orderItemId)}/review`, {
+    rating: Number(rating),
+    comment: comment || null,
+  });
+}

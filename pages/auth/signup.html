@@ -1,88 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - GharSe Marketplace</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="../../css/components.css">
-    <link rel="stylesheet" href="../../css/responsive.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account: GharSe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/chrome.css">
+  <link rel="stylesheet" href="../../css/pages/auth.css">
+  <script type="module" src="../../js/pages/signup.js"></script>
 </head>
 <body>
-
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="../../index.html" class="brand">
-                <span class="brand-mark">G</span>
-                <span class="brand-name">GharSe</span>
-            </a>
-        </div>
-    </header>
-
-    <main class="section">
-        <div class="container" style="max-width: 500px;">
-            <div class="metric-card">
-                <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Create account</h2>
-                <p style="margin-bottom: 24px;">Join GharSe to support or build independent businesses.</p>
-
-                <div id="authAlert" style="display: none; padding: 10px 14px; margin-bottom: 16px; border-radius: 8px; background: #fbeae8; color: var(--color-error); font-size: 0.88rem;"></div>
-
-                <form id="signupForm">
-                    <div class="form-group">
-                        <label class="form-label">I want to...</label>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                            <label style="padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-small); cursor: pointer; text-align: center;">
-                                <input type="radio" name="role" id="roleBuyer" value="buyer" style="margin-right: 6px;"> Discover & Buy
-                            </label>
-                            <label style="padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-small); cursor: pointer; text-align: center;">
-                                <input type="radio" name="role" id="roleSeller" value="seller" style="margin-right: 6px;"> Start Selling
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="name" class="form-label">Full Name</label>
-                        <input type="text" id="name" class="form-control" required placeholder="Anita Sharma">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="phone" class="form-label">Phone number</label>
-                        <input type="tel" id="phone" class="form-control" required maxlength="15" pattern="\+?[0-9]{10,15}" title="Enter 10 to 15 digits, optionally starting with +" placeholder="9876543210">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email" class="form-label">Email address (optional)</label>
-                        <input type="email" id="email" class="form-control" placeholder="name@example.com">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" id="password" class="form-control" required placeholder="Create a password">
-                    </div>
-
-                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: 10px;">Create Account</button>
-                </form>
-
-                <p style="margin-top: 20px; text-align: center; font-size: 0.9rem;">
-                    Already have an account? <a href="login.html" class="text-link">Log in</a>
-                </p>
-            </div>
-        </div>
-    </main>
-
-    <script src="../../js/config.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/services/authService.js"></script>
-    <script src="../../js/pages/auth/signup.js"></script>
-    <script src="../../js/core/decor.js"></script>
+  <a class="skip" href="#auth">Skip to form</a>
+  <header class="site-header"></header>
+  <main class="auth" id="auth"><div class="wrap"></div></main>
+  <footer class="site-footer"></footer>
 </body>
 </html>

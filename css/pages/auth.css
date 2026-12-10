@@ -1,0 +1,30 @@
+.auth { padding: 4rem 0 7rem; }
+.auth .wrap { display: grid; justify-items: center; }
+.auth__hand { margin-bottom: 1.6rem; color: var(--terracotta); text-align: center; }
+
+/* the form is a hang tag with a taped top */
+.pass { position: relative; width: min(460px, 100%); padding: 2.4rem 2rem 2rem; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 7px 7px 0 var(--ink); rotate: -.8deg; }
+.pass::before { content: ""; position: absolute; top: -16px; left: 50%; width: 110px; height: 30px; translate: -50% 0; rotate: 2deg; background: var(--butter); opacity: .9; border: 2px solid var(--ink); }
+.pass h1 { font-size: 2.2rem; margin-bottom: .3rem; }
+.pass > p { margin-bottom: 1.4rem; }
+.pass form { display: grid; gap: 1.1rem; }
+.pass .btn { width: 100%; }
+.pass__alt { margin-top: 1.4rem; text-align: center; font-size: .92rem; }
+.pass__error { padding: .7rem .9rem; border: 2px dashed var(--chilli); border-radius: 12px; color: var(--chilli); font-weight: 700; }
+.field__hint { font-weight: 500; font-size: .82rem; opacity: .75; }
+.field__error { color: var(--chilli); font-size: .85rem; }
+.input[aria-invalid="true"] { border-color: var(--chilli); }
+
+.pw { display: flex; gap: .5rem; }
+.pw .btn { width: auto; padding-inline: 1rem; font-size: .85rem; }
+
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; border: 0; padding: 0; margin: 0; }
+.roles legend { font-weight: 700; margin-bottom: .4rem; }
+.role { display: grid; gap: .15rem; padding: .8rem; text-align: center; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px; font-weight: 700; cursor: pointer; }
+.role small { font-weight: 500; opacity: .75; }
+.role input { position: absolute; opacity: 0; pointer-events: none; }
+.role:has(input:checked) { background: var(--butter); box-shadow: 4px 4px 0 var(--ink); }
+.role:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .pass { rotate: 0deg; } }
+@media (max-width: 480px) { .pass { padding-inline: 1.2rem; } }

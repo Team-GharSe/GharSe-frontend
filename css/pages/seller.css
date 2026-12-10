@@ -1,0 +1,52 @@
+.seller { padding: 3.5rem 0 7rem; }
+.seller h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.seller__hand { color: var(--terracotta); margin: .2rem 0 2rem; }
+
+/* stat tags */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.6rem; margin-bottom: 2.4rem; }
+.stat { position: relative; padding: 1.4rem 1.3rem; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 5px 5px 0 var(--ink); }
+.stat:nth-child(1) { background: var(--butter); rotate: -.7deg; }
+.stat:nth-child(2) { background: var(--peach); rotate: .5deg; }
+.stat:nth-child(3) { background: var(--sage); rotate: -.4deg; }
+.stat::before { content: ""; position: absolute; top: .9rem; right: 1rem; width: 12px; height: 12px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--cream); }
+.stat__label { font-weight: 700; font-size: .9rem; }
+.stat__value { margin-top: .3rem; font-family: var(--font-display); font-size: 2.3rem; line-height: 1.1; overflow-wrap: anywhere; }
+
+.panel { padding: 1.6rem; margin-bottom: 2rem; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 6px 6px 0 var(--ink); }
+.panel h2 { font-size: 1.6rem; }
+.panel__sub { margin: .2rem 0 1rem; font-size: .92rem; opacity: .8; }
+.panel__link { font-weight: 700; text-decoration: underline; }
+.rows { list-style: none; padding: 0; display: grid; gap: .2rem; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem .9rem; padding: .7rem 0; }
+.row + .row { border-top: 2px dashed rgba(42, 30, 22, .35); }
+.row__main { font-family: var(--font-mono); font-size: .9rem; overflow-wrap: anywhere; }
+.row .badge { margin-left: auto; }
+.none { opacity: .75; }
+
+/* 30-day sales bars */
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 110px; margin: .6rem 0 .2rem; }
+.bars i { flex: 1; min-height: 3px; background: var(--teal); border: 2px solid var(--ink); border-radius: 4px 4px 0 0; }
+.bars i[data-zero] { background: var(--sand); }
+.bars__axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .75rem; opacity: .75; }
+
+.seller .notice { padding: .8rem 1rem; margin-bottom: 1.4rem; border: 2px dashed var(--chilli); border-radius: 12px; color: var(--chilli); font-weight: 700; }
+
+/* onboarding */
+.steps { list-style: none; display: flex; gap: .5rem; padding: 0; margin: 0 0 1.4rem; counter-reset: n; }
+.steps li { flex: 1; padding-top: .5rem; border-top: 5px solid var(--sand); font-weight: 700; font-size: .85rem; opacity: .6; }
+.steps li::before { counter-increment: n; content: counter(n) ". "; }
+.steps li[aria-current="step"], .steps li.is-done { border-color: var(--teal); opacity: 1; }
+.setup { width: min(560px, 100%); margin-inline: auto; position: relative; padding: 2.2rem 2rem 2rem; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 7px 7px 0 var(--ink); }
+.setup::before { content: ""; position: absolute; top: -16px; left: 50%; width: 110px; height: 30px; translate: -50% 0; rotate: 2deg; background: var(--butter); border: 2px solid var(--ink); }
+.setup h1 { font-size: 2.1rem; margin-bottom: .3rem; }
+.setup > p { margin-bottom: 1.2rem; }
+.setup form { display: grid; gap: 1.1rem; }
+.setup__pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.setup__actions { display: flex; gap: .8rem; }
+.setup__actions .btn { flex: 1; }
+.setup__status { font-size: .9rem; min-height: 1.3em; }
+.review { display: grid; gap: .3rem; padding: 1rem; background: var(--cream); border: 2px dashed var(--ink); border-radius: 14px; font-family: var(--font-mono); font-size: .92rem; overflow-wrap: anywhere; }
+.setup__error { padding: .7rem .9rem; border: 2px dashed var(--chilli); border-radius: 12px; color: var(--chilli); font-weight: 700; }
+
+@media (max-width: 480px) { .setup { padding-inline: 1.2rem; } .setup__pair { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .stat { rotate: 0deg !important; } }
