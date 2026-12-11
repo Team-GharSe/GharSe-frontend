@@ -120,3 +120,6 @@ main[data-bg="sand"] { background: var(--sand); }
   .flap--who { display: none; }
   .shelf__row--back { justify-content: flex-start; }
 }
+
+/* the tilted marquee overhangs the page by a few pixels; clip it rather than scroll */
+main { overflow-x: clip; }

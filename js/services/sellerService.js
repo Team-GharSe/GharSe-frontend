@@ -22,9 +22,9 @@ export async function createStore({ businessName, latitude, longitude }) {
   return result;
 }
 
-/** Sales for the last 30 days. All numbers come from the server. */
-export async function getMyAnalytics() {
-  const raw = await api.get("/seller/me/analytics");
+/** Sales between two yyyy-MM-dd dates (default: the last 30 days). All numbers come from the server. */
+export async function getMyAnalytics(from, to) {
+  const raw = await api.get("/seller/me/analytics", from && to ? { from, to } : undefined);
   return {
     from: raw.from || null,
     to: raw.to || null,
@@ -46,15 +46,27 @@ export async function getBacklog() {
   }));
 }
 
-/** The seller's orders, as the server sends them. */
-export async function getMyOrders() {
-  const list = await api.get("/seller/me/orders");
+/** The seller's orders, newest first as the server sends them. Optional status filter. */
+export async function getMyOrders(status) {
+  const list = await api.get("/seller/me/orders", status ? { status } : undefined);
   return (Array.isArray(list) ? list : []).map((raw) => ({
     orderId: raw.orderId,
+    buyerId: raw.buyerId,
     status: String(raw.status || ""),
+    fulfilmentMode: String(raw.fulfilmentModeSelected || ""),
+    deliveryAddress: raw.deliveryAddressSnapshot || "",
     createdAt: raw.createdAt || null,
-    items: (Array.isArray(raw.items) ? raw.items : []).map((item) => ({ quantity: toNumber(item.quantity) })),
+    items: (Array.isArray(raw.items) ? raw.items : []).map((item) => ({
+      name: String(item.productNameSnapshot || ""),
+      unitPrice: toNumber(item.priceSnapshot),
+      quantity: toNumber(item.quantity),
+    })),
   }));
+}
+
+/** PATCH /orders/{id}/status. The server only accepts the next step in the chain. */
+export function setOrderStatus(orderId, status) {
+  return api.patch(`/orders/${encodeURIComponent(orderId)}/status`, { status });
 }
 
 /** How many of the seller's listings are live. */

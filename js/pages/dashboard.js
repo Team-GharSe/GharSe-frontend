@@ -1,10 +1,11 @@
 import { h } from "../core/dom.js";
 import { siteUrl } from "../core/auth.js";
 import { checkAccess } from "../core/guard.js";
-import { formatCurrency, formatDate, formatDay } from "../core/format.js";
+import { formatCurrency, formatDate } from "../core/format.js";
 import { countActiveProducts, getBacklog, getMyAnalytics, getMyOrders, getMyStore } from "../services/sellerService.js";
 import { renderHeader } from "../ui/header.js";
 import { renderFooter } from "../ui/footer.js";
+import { salesBars } from "../ui/salesBars.js";
 
 const root = document.querySelector("#seller .wrap");
 const STATUS = { CONFIRMED: "Confirmed", IN_PRODUCTION: "In production", READY: "Ready", OUT_FOR_DELIVERY: "Out for delivery", DELIVERED: "Delivered" };
@@ -24,15 +25,6 @@ async function fill(target, message, work) {
   } catch {
     target.replaceChildren(h("p", { class: "none" }, message));
   }
-}
-
-function bars(daily) {
-  if (!daily.length) return h("p", { class: "none" }, "Sales will chart here once orders come in.");
-  const max = Math.max(...daily.map((d) => d.revenue), 1); // display scale only
-  return h("div", {},
-    h("div", { class: "bars", role: "img", "aria-label": "Daily revenue for the last 30 days" }, daily.map((d) =>
-      h("i", { style: `height:${Math.max(3, Math.round((d.revenue / max) * 100))}%`, title: `${formatDay(d.date)}: ${formatCurrency(d.revenue)}`, "data-zero": d.revenue === 0 ? "" : null }))),
-    h("div", { class: "bars__axis" }, h("span", {}, formatDay(daily[0].date)), h("span", {}, formatDay(daily[daily.length - 1].date))));
 }
 
 function render(store) {
@@ -55,7 +47,7 @@ function render(store) {
   getMyAnalytics().then((a) => {
     revenue.textContent = formatCurrency(a.revenue);
     units.textContent = String(a.unitsSold);
-    chart.replaceChildren(bars(a.daily));
+    chart.replaceChildren(salesBars(a.daily, "Daily revenue for the last 30 days"));
   }).catch(() => {
     chart.replaceChildren(h("p", { class: "none" }, "Sales couldn't be loaded."));
   });

@@ -1,0 +1,13 @@
+.range { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1.2rem; margin-bottom: 2rem; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 5px 5px 0 var(--ink); }
+.range .field { min-width: 150px; flex: 1; }
+.range__quick { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; }
+.range__quick .chip { padding: .35rem .9rem; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--paper); font: 700 .85rem var(--font-body); cursor: pointer; }
+.range__quick .chip:hover { background: var(--butter); }
+.range .btn { padding: .65rem 1.3rem; }
+
+.table-wrap { overflow-x: auto; }
+.ledger { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: .92rem; }
+.ledger th, .ledger td { padding: .55rem .6rem; text-align: left; border-bottom: 2px dashed rgba(42, 30, 22, .35); }
+.ledger th { border-bottom: 3px solid var(--ink); font-family: var(--font-body); }
+.ledger .num { text-align: right; }
+.ledger tfoot td { border-bottom: 0; border-top: 3px solid var(--ink); font-weight: 700; }

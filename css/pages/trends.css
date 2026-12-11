@@ -1,0 +1,17 @@
+.switch { display: inline-flex; gap: .5rem; margin-bottom: 1rem; }
+.switch button { padding: .4rem 1.1rem; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--paper); font: 700 .9rem var(--font-body); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--butter); box-shadow: 3px 3px 0 var(--ink); }
+.summary { font-family: var(--font-mono); margin-bottom: 1.2rem; }
+.best { display: inline-block; margin-bottom: 1rem; padding: .35rem .9rem; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--sage); font-weight: 700; font-size: .9rem; }
+
+.trend { overflow-x: auto; padding: 1.8rem .4rem .4rem; }
+.trend__cols { display: flex; align-items: flex-end; gap: 6px; height: 260px; min-width: min-content; }
+.col { flex: 1 0 52px; max-width: 90px; height: 100%; display: grid; grid-template-rows: 1fr auto; justify-items: center; font-family: var(--font-mono); font-size: .72rem; }
+.col__bar { align-self: end; position: relative; width: 100%; min-height: 4px; background: var(--teal); border: 2.5px solid var(--ink); border-radius: 6px 6px 0 0; }
+.col__bar::after { content: attr(data-value); position: absolute; bottom: 100%; left: 50%; translate: -50% -4px; white-space: nowrap; font-size: .72rem; opacity: 0; }
+.col:hover .col__bar::after, .col:focus-visible .col__bar::after { opacity: 1; }
+.col:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.col[data-zero] .col__bar { background: var(--sand); }
+.col[data-best] .col__bar { background: var(--orange); }
+.col[data-best] .col__bar::after { opacity: 1; font-weight: 700; }
+.col__label { padding-top: .35rem; white-space: nowrap; }
